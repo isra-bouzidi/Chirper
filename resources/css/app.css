@@ -1,24 +1,214 @@
+/* ========================================================
+   WARM CLAY — Thème chaleureux, terre cuite
+   Usage: ajouter data-theme="warmClay" sur <html> ou body
+   ======================================================== */
 
-@import 'tailwindcss';
+:root:has(input.theme-controller[value=warmClay]:checked),
+[data-theme="warmClay"] {
+  --bg: #fbf7f4;               /* très clair, crème */
+  --surface: #fff7f3;          /* surface carte */
+  --muted: #8a6b5a;            /* texte secondaire */
+  --text: #2b221f;             /* texte principal (chaud) */
+  --accent: #c55a3a;           /* terre cuite principale */
+  --accent-2: #e08a5d;         /* accent secondaire plus doux */
+  --glass: rgba(255,255,255,0.65);
+  --border: rgba(43,34,31,0.06);
+  --shadow-sm: 0 6px 18px rgba(37,30,28,0.06);
+  --shadow-md: 0 10px 30px rgba(37,30,28,0.09);
+  --radius: 14px;
+  --pill: 999px;
+  color-scheme: light;
+}
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+/* Page */
+html[data-theme="warmClay"],
+:root:has(input.theme-controller[value=warmClay]:checked) body {
+  background: linear-gradient(180deg, var(--bg) 0%, #fffaf8 100%);
+  color: var(--text);
+  font-family: "Inter", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+/* NAVBAR — verre mat + blur léger */
+.navbar {
+  background: linear-gradient(180deg, rgba(255,255,255,0.72), rgba(255,255,255,0.6));
+  backdrop-filter: blur(6px) saturate(110%);
+  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.4rem;
+  border-radius: 0 0 18px 18px;
+  box-shadow: var(--shadow-sm);
+}
 
-    --animate-fade-out: fade-out 4s ease-in-out forwards;
+/* Logo / brand */
+.navbar .brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
 
-    @keyframes fade-out {
-        0%, 70% {
-            opacity: 1;
-        }
-        100% {
-            opacity: 0;
-            pointer-events: none;
-        }
-    }
+/* CARDS — glassy + arrondi marqué */
+.card {
+  background: linear-gradient(180deg, var(--surface), rgba(255,250,248,0.9));
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 220ms cubic-bezier(.2,.9,.3,1), box-shadow 220ms;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Carte d'entête (hero) plus grande */
+.card.hero {
+  padding: 2rem;
+  border-radius: calc(var(--radius) * 1.2);
+}
+
+/* HEADINGS — typographie chaleureuse */
+h1, h2, h3 {
+  color: var(--text);
+  margin: 0 0 0.35rem 0;
+  font-weight: 600;
+}
+
+h1 { font-size: 1.6rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.15rem; }
+h3 { font-size: 1rem; }
+
+/* TEXTES MUTED */
+.text-muted {
+  color: var(--muted);
+  font-size: 0.925rem;
+}
+
+/* INPUTS / TEXTAREAS — arrondis prononcés */
+input, textarea, select {
+  background: rgba(255,255,255,0.98);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.96rem;
+  color: var(--text);
+  transition: box-shadow 180ms, border-color 180ms;
+  outline: none;
+}
+
+input:focus, textarea:focus, select:focus {
+  box-shadow: 0 6px 20px rgba(197,90,58,0.12);
+  border-color: color-mix(in srgb, var(--accent) 65%, black 10%);
+}
+
+/* FORM LABELS flottants (si utilisés) */
+.floating-label {
+  position: relative;
+}
+.floating-label label {
+  position: absolute;
+  left: 14px;
+  top: 8px;
+  font-size: 0.78rem;
+  color: var(--muted);
+  pointer-events: none;
+  transform-origin: left top;
+  transition: transform 160ms, opacity 160ms;
+}
+.floating-label input:focus + label,
+.floating-label .filled + label {
+  transform: translateY(-68%) scale(0.85);
+  opacity: 0.95;
+}
+
+/* BUTTONS — pill, chaud, avec outline doux */
+.btn {
+  border-radius: var(--pill);
+  padding: 0.6rem 1.05rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.btn:active { transform: translateY(1px); }
+
+/* Primary */
+.btn-primary {
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(192,88,61,0.16);
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+/* Ghost / outline */
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid rgba(43,34,31,0.07);
+  backdrop-filter: blur(2px);
+}
+
+/* Small variants */
+.btn-sm { padding: 0.42rem .75rem; font-size: .85rem; border-radius: 999px; }
+
+/* LINKS distinctes (plus chaudes) */
+a { color: var(--accent); text-decoration: none; font-weight: 600; }
+a:hover { color: color-mix(in srgb, var(--accent) 75%, black 12%); text-decoration: underline; }
+
+/* TOASTS / ALERTES — bords arrondis */
+.toast {
+  border-radius: 12px;
+  padding: .75rem 1rem;
+  background: rgba(255,250,248,0.95);
+  border: 1px solid var(--border);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+.toast-success { border-left: 4px solid #4aa96c; }
+.toast-error   { border-left: 4px solid #c34444; }
+
+/* FOOTER — simple et doux */
+footer.footer {
+  background: transparent;
+  color: var(--muted);
+  text-align: center;
+  padding: 1.25rem 0;
+  border-top: 1px dashed rgba(43,34,31,0.04);
+}
+
+/* AVATAR rond et bord fin */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid rgba(43,34,31,0.06);
+  display: inline-block;
+}
+
+/* TIMESTAMP / meta — plus doux */
+.meta {
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+/* LAYOUT UTILITIES */
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+/* tiny responsive touch */
+@media (max-width: 720px) {
+  .navbar { padding: 0.6rem 0.9rem; border-radius: 0 0 12px 12px; }
+  .card { padding: 1rem; border-radius: 12px; }
+  h1 { font-size: 1.25rem; }
 }
